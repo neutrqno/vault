@@ -1,0 +1,687 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #061426;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #38bdf8;
+    color: #061426;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+.vault-auth-shell {
+  font-family: var(--font-sans);
+  background-color: #061426;
+  color: #f1f5f9;
+}
+
+.vault-app-shell {
+  font-family: var(--font-sans);
+  background-color: #0A0A0A;
+  color: #f1f5f9;
+}
+
+@layer components {
+  /* GlassIcons-inspired frosted beveled dark glass surface */
+  .vault-panel {
+    position: relative;
+    background: linear-gradient(
+      155deg,
+      rgba(223, 223, 223, 0.13) 0%,
+      rgba(16, 28, 52, 0.56) 44%,
+      rgba(8, 15, 30, 0.72) 100%
+    );
+    backdrop-filter: blur(20px) saturate(1.45);
+    -webkit-backdrop-filter: blur(20px) saturate(1.45);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 20px 44px -20px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 1px 0 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+  }
+
+  /* Recessed frosted glass well */
+  .vault-inset {
+    background: linear-gradient(
+      165deg,
+      rgba(223, 223, 223, 0.06) 0%,
+      rgba(6, 12, 24, 0.58) 55%,
+      rgba(4, 8, 18, 0.68) 100%
+    );
+    backdrop-filter: blur(12px) saturate(1.25);
+    -webkit-backdrop-filter: blur(12px) saturate(1.25);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.36),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Subtle beveled accent overlays echoing GlassIcons tilted plate hues */
+  .vault-glass-accent-blue {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56, 130, 246, 0.26) 0%, transparent 55%),
+      linear-gradient(155deg, rgba(223, 223, 223, 0.14) 0%, rgba(16, 28, 52, 0.58) 46%, rgba(8, 15, 30, 0.74) 100%);
+    backdrop-filter: blur(20px) saturate(1.48);
+    -webkit-backdrop-filter: blur(20px) saturate(1.48);
+    border-color: rgba(125, 185, 255, 0.30);
+    box-shadow:
+      0 20px 44px -20px rgba(8, 30, 80, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 1px 0 0 rgba(255, 255, 255, 0.10),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+  }
+
+  .vault-glass-accent-purple {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 56%),
+      linear-gradient(155deg, rgba(223, 223, 223, 0.14) 0%, rgba(22, 22, 54, 0.58) 46%, rgba(10, 12, 28, 0.74) 100%);
+    backdrop-filter: blur(20px) saturate(1.48);
+    -webkit-backdrop-filter: blur(20px) saturate(1.48);
+    border-color: rgba(196, 150, 255, 0.28);
+    box-shadow:
+      0 20px 44px -20px rgba(32, 10, 72, 0.68),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 1px 0 0 rgba(255, 255, 255, 0.10),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+  }
+
+  .vault-glass-accent-teal {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(45, 212, 191, 0.22) 0%, transparent 56%),
+      linear-gradient(155deg, rgba(223, 223, 223, 0.14) 0%, rgba(12, 34, 48, 0.58) 46%, rgba(6, 16, 28, 0.74) 100%);
+    backdrop-filter: blur(20px) saturate(1.48);
+    -webkit-backdrop-filter: blur(20px) saturate(1.48);
+    border-color: rgba(103, 232, 249, 0.28);
+    box-shadow:
+      0 20px 44px -20px rgba(6, 46, 60, 0.70),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 1px 0 0 rgba(255, 255, 255, 0.10),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+  }
+
+  .vault-glass-accent-green {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(52, 211, 153, 0.22) 0%, transparent 56%),
+      linear-gradient(155deg, rgba(223, 223, 223, 0.14) 0%, rgba(10, 34, 34, 0.58) 46%, rgba(6, 18, 22, 0.74) 100%);
+    backdrop-filter: blur(20px) saturate(1.48);
+    -webkit-backdrop-filter: blur(20px) saturate(1.48);
+    border-color: rgba(110, 231, 183, 0.28);
+    box-shadow:
+      0 20px 44px -20px rgba(6, 48, 36, 0.68),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 1px 0 0 rgba(255, 255, 255, 0.10),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+  }
+
+  .vault-glass-accent-orange {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(251, 146, 60, 0.20) 0%, transparent 56%),
+      linear-gradient(155deg, rgba(223, 223, 223, 0.13) 0%, rgba(30, 24, 32, 0.58) 46%, rgba(14, 12, 20, 0.74) 100%);
+    backdrop-filter: blur(20px) saturate(1.48);
+    -webkit-backdrop-filter: blur(20px) saturate(1.48);
+    border-color: rgba(253, 186, 116, 0.26);
+    box-shadow:
+      0 20px 44px -20px rgba(60, 24, 8, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 1px 0 0 rgba(255, 255, 255, 0.09),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+  }
+
+  /* Interactive glass card hover press/lift matching GlassIcons tactile feel */
+  .vault-glass-interactive {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vault-glass-interactive:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow:
+      0 26px 52px -20px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      inset 1px 0 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+  }
+  .vault-glass-interactive:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  /* Frosted neutral glass button */
+  .vault-glass-btn {
+    background: linear-gradient(
+      160deg,
+      rgba(223, 223, 223, 0.18) 0%,
+      rgba(223, 223, 223, 0.08) 100%
+    );
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f8fafc;
+    box-shadow:
+      0 10px 22px -12px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vault-glass-btn:hover:not(:disabled) {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(223, 223, 223, 0.12) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.34);
+    transform: translateY(-1px);
+  }
+  .vault-glass-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Glossy jewel-gradient glass buttons matching GlassIcons GRADIENTS */
+  .vault-glass-btn-blue {
+    background: linear-gradient(135deg, hsla(214, 95%, 64%, 0.88), hsla(226, 80%, 50%, 0.88));
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    color: #ffffff;
+    box-shadow:
+      0 12px 28px -12px rgba(37, 99, 235, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vault-glass-btn-blue:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      0 16px 32px -12px rgba(59, 130, 246, 0.82),
+      inset 0 1px 0 rgba(255, 255, 255, 0.52),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  }
+  .vault-glass-btn-blue:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .vault-glass-btn-purple {
+    background: linear-gradient(135deg, hsla(276, 84%, 66%, 0.86), hsla(262, 68%, 50%, 0.88));
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    color: #ffffff;
+    box-shadow:
+      0 12px 28px -12px rgba(139, 92, 246, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vault-glass-btn-purple:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      0 16px 32px -12px rgba(168, 85, 247, 0.82),
+      inset 0 1px 0 rgba(255, 255, 255, 0.52),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  }
+  .vault-glass-btn-purple:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .vault-glass-btn-teal {
+    background: linear-gradient(135deg, hsla(184, 80%, 50%, 0.84), hsla(196, 84%, 38%, 0.88));
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    color: #ffffff;
+    box-shadow:
+      0 12px 28px -12px rgba(6, 182, 212, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vault-glass-btn-teal:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  .vault-glass-btn-teal:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .vault-glass-btn-green {
+    background: linear-gradient(135deg, hsla(146, 66%, 48%, 0.84), hsla(162, 82%, 32%, 0.88));
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    box-shadow:
+      0 12px 28px -12px rgba(16, 185, 129, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.40),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vault-glass-btn-green:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  .vault-glass-btn-green:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Active segmented tab chip with glass bevel */
+  .vault-glass-tab-active {
+    background: linear-gradient(135deg, hsla(214, 95%, 64%, 0.85), hsla(226, 80%, 50%, 0.85));
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+      0 6px 16px -8px rgba(37, 99, 235, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  .vault-glass-tab-purple-active {
+    background: linear-gradient(135deg, hsla(276, 84%, 66%, 0.84), hsla(262, 68%, 50%, 0.86));
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+      0 6px 16px -8px rgba(139, 92, 246, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  /* Frosted recessed input / textarea / select */
+  .vault-glass-input {
+    background: linear-gradient(
+      165deg,
+      rgba(223, 223, 223, 0.08) 0%,
+      rgba(6, 12, 24, 0.62) 100%
+    );
+    backdrop-filter: blur(12px) saturate(1.25);
+    -webkit-backdrop-filter: blur(12px) saturate(1.25);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+    transition:
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vault-glass-input:hover:not(:focus) {
+    border-color: rgba(255, 255, 255, 0.26);
+  }
+  .vault-glass-input:focus {
+    outline: none;
+    border-color: rgba(125, 195, 255, 0.75);
+    box-shadow:
+      0 0 0 3px rgba(59, 130, 246, 0.22),
+      inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  }
+
+  /* Compact tilted-plate glass icon tile matching GlassIcons anatomy */
+  .vault-glass-tile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    isolation: isolate;
+  }
+
+  .vault-glass-tile-plate {
+    position: absolute;
+    inset: 0;
+    border-radius: 30%;
+    transform: rotate(24deg);
+    transform-origin: 85% 85%;
+    z-index: 0;
+    opacity: 0.96;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vault-glass-tile-front {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(
+      145deg,
+      rgba(223, 223, 223, 0.30) 0%,
+      rgba(223, 223, 223, 0.14) 55%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+    backdrop-filter: blur(10px) saturate(1.5);
+    -webkit-backdrop-filter: blur(10px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow:
+      0 8px 18px -10px rgba(0, 0, 0, 0.6),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+      inset 1px 0 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.25);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vault-glass-interactive:hover .vault-glass-tile-plate,
+  .group:hover .vault-glass-tile-plate {
+    transform: rotate(32deg) translate(-1px, -1px);
+  }
+
+  .vault-glass-interactive:hover .vault-glass-tile-front,
+  .group:hover .vault-glass-tile-front {
+    transform: scale(0.96);
+  }
+
+  /* Glossy progress fill with top specular highlight */
+  .vault-glass-bar-blue {
+    background: linear-gradient(90deg, hsl(214, 95%, 64%), hsl(192, 86%, 54%));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 12px rgba(56, 189, 248, 0.35);
+  }
+
+  .vault-glass-bar-green {
+    background: linear-gradient(90deg, hsl(146, 66%, 52%), hsl(168, 82%, 44%));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 12px rgba(52, 211, 153, 0.35);
+  }
+
+  .vault-glass-bar-amber {
+    background: linear-gradient(90deg, hsl(38, 100%, 60%), hsl(24, 94%, 54%));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 12px rgba(251, 191, 36, 0.35);
+  }
+
+  .vault-glass-bar-red {
+    background: linear-gradient(90deg, hsl(354, 95%, 66%), hsl(342, 80%, 52%));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 12px rgba(244, 63, 94, 0.35);
+  }
+}
+
+.ocean-depth-bg {
+  background-color: #061426;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 20% 85%, rgba(10, 31, 56, 0.9), transparent 70%),
+    linear-gradient(180deg, #0a1f38 0%, #061426 55%, #040d1a 100%);
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-fade-in {
+  animation: authFadeIn 0.35s ease-out both;
+}
+
+.auth-input:focus {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  outline: none;
+}
+
+@keyframes sharkSwimRight {
+  0% {
+    transform: translate3d(-32vw, 0px, 0);
+  }
+  25% {
+    transform: translate3d(8vw, -8px, 0);
+  }
+  50% {
+    transform: translate3d(48vw, 4px, 0);
+  }
+  75% {
+    transform: translate3d(88vw, -6px, 0);
+  }
+  100% {
+    transform: translate3d(128vw, 0px, 0);
+  }
+}
+
+@keyframes sharkSwimLeft {
+  0% {
+    transform: translate3d(128vw, 0px, 0);
+  }
+  25% {
+    transform: translate3d(88vw, 7px, 0);
+  }
+  50% {
+    transform: translate3d(48vw, -5px, 0);
+  }
+  75% {
+    transform: translate3d(8vw, 6px, 0);
+  }
+  100% {
+    transform: translate3d(-32vw, 0px, 0);
+  }
+}
+
+.shark-swim-right {
+  animation-name: sharkSwimRight;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.shark-swim-left {
+  animation-name: sharkSwimLeft;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.shark-glow {
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes radarSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(600%);
+    opacity: 0;
+  }
+}
+
+@keyframes hudSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.radar-sweep-beam {
+  animation: radarSweep 4.2s linear infinite;
+}
+
+.hud-sheen-sweep {
+  animation: hudSheen 3.6s ease-in-out infinite;
+}
+
+@keyframes vaultScreenEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vault-screen-enter {
+  animation: vaultScreenEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep-beam,
+  .hud-sheen-sweep,
+  .auth-fade-in,
+  .vault-login-entrance,
+  .vault-login-shake,
+  .vault-screen-enter,
+  .shark-swim-right,
+  .shark-swim-left {
+    animation: none !important;
+  }
+
+  .shark-swim-right,
+  .shark-swim-left {
+    transform: translate3d(var(--reduced-x, 22vw), 0, 0);
+  }
+}
+
+/* Redesigned Login Page Styles (scoped exclusively to LoginScreen) */
+.vault-login-shell {
+  font-family: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #0b0f1a;
+  color: #f1f5f9;
+}
+
+.vault-glass-card {
+  background: rgba(17, 24, 39, 0.68);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 24px 64px rgba(2, 6, 15, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.vault-login-input {
+  background: rgba(11, 15, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vault-login-input::placeholder {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.vault-login-input:hover:not(:focus) {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(11, 15, 26, 0.85);
+}
+
+.vault-login-input:focus {
+  outline: none;
+  background: rgba(11, 15, 26, 0.92);
+  border-color: rgba(59, 130, 246, 0.75);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24);
+}
+
+/* Override Chrome/Safari autofill so yellow/white fill never breaks the glass look */
+.vault-login-input:-webkit-autofill,
+.vault-login-input:-webkit-autofill:hover,
+.vault-login-input:-webkit-autofill:focus,
+.vault-login-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc;
+  border-color: rgba(59, 130, 246, 0.45);
+  -webkit-box-shadow: 0 0 0 1000px #0b0f1a inset !important;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+@keyframes vaultLoginEntrance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vault-login-entrance {
+  animation: vaultLoginEntrance 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes vaultLoginShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  40% {
+    transform: translate3d(5px, 0, 0);
+  }
+  60% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  80% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+.vault-login-shake {
+  animation: vaultLoginShake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
