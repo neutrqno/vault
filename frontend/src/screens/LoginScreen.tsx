@@ -21,6 +21,7 @@ interface LoginScreenProps {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FIREBASE_PROVIDERS_URL = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/providers`;
+const FIREBASE_AUTH_SETTINGS_URL = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`;
 
 export function LoginScreen({
   sessionNotice = null,
@@ -39,6 +40,7 @@ export function LoginScreen({
   const [isShaking, setIsShaking] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
+  const [copiedDomain, setCopiedDomain] = useState(false);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
   const sheenRef = useRef<HTMLDivElement | null>(null);
@@ -282,6 +284,30 @@ export function LoginScreen({
                         <span>Enable Email/Password in Firebase</span>
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
                       </a>
+                    )}
+                    {formErrorCode === "auth/unauthorized-domain" && (
+                      <div className="flex flex-wrap items-center gap-3">
+                        <a
+                          href={FIREBASE_AUTH_SETTINGS_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#60A5FA] hover:text-white underline font-medium"
+                        >
+                          <span>Open Authorized domains</span>
+                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void navigator.clipboard?.writeText(window.location.hostname);
+                            setCopiedDomain(true);
+                            window.setTimeout(() => setCopiedDomain(false), 2000);
+                          }}
+                          className="text-slate-200 hover:text-white underline font-medium cursor-pointer"
+                        >
+                          {copiedDomain ? "Copied domain" : "Copy domain"}
+                        </button>
+                      </div>
                     )}
                     {(formErrorCode === "auth/invalid-credential" ||
                       formErrorCode === "auth/user-not-found") && (

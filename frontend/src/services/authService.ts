@@ -83,12 +83,15 @@ function mapAuthErrorMessage(
       return { code, message: "Google sign-in popup was closed before completing." };
     case "auth/popup-blocked":
       return { code, message: "Browser blocked the Google sign-in popup. Please allow popups for this site." };
-    case "auth/unauthorized-domain":
+    case "auth/unauthorized-domain": {
+      const host = typeof window !== "undefined" ? window.location.hostname : "";
       return {
         code,
-        message:
-          "This app domain is not yet listed under Firebase Authentication → Settings → Authorized domains.",
+        message: host
+          ? `Domain "${host}" is not yet listed under Firebase Authentication → Settings → Authorized domains.`
+          : "This app domain is not yet listed under Firebase Authentication → Settings → Authorized domains.",
       };
+    }
     case "auth/network-request-failed":
       return {
         code,

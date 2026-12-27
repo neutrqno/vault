@@ -28,6 +28,7 @@ interface RegisterScreenProps {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FIREBASE_PROVIDERS_URL = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/providers`;
+const FIREBASE_AUTH_SETTINGS_URL = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`;
 
 function computePasswordStrength(pw: string): {
   label: string;
@@ -77,6 +78,7 @@ export function RegisterScreen({
   const [formErrorCode, setFormErrorCode] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
+  const [copiedDomain, setCopiedDomain] = useState(false);
 
   const strength = useMemo(() => computePasswordStrength(password), [password]);
 
@@ -194,6 +196,30 @@ export function RegisterScreen({
                   <span>Enable Email/Password in Firebase</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
+              )}
+              {formErrorCode === "auth/unauthorized-domain" && (
+                <span className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={FIREBASE_AUTH_SETTINGS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#38BDF8] hover:text-sky-200 underline font-medium"
+                  >
+                    <span>Open Authorized domains</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(window.location.hostname);
+                      setCopiedDomain(true);
+                      window.setTimeout(() => setCopiedDomain(false), 2000);
+                    }}
+                    className="text-slate-200 hover:text-white underline font-medium cursor-pointer"
+                  >
+                    {copiedDomain ? "Copied domain" : "Copy domain"}
+                  </button>
+                </span>
               )}
             </span>
           </div>
